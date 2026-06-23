@@ -1,0 +1,1141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources>
+    <DataSource Name="samm_web">
+      <rd:DataSourceID>27368cf2-831e-4b78-9d6e-8466a061582c</rd:DataSourceID>
+      <DataSourceReference>samm_web</DataSourceReference>
+    </DataSource>
+  </DataSources>
+  <InteractiveHeight>27.7cm</InteractiveHeight>
+  <rd:DrawGrid>true</rd:DrawGrid>
+  <InteractiveWidth>19cm</InteractiveWidth>
+  <rd:GridSpacing>0.1cm</rd:GridSpacing>
+  <rd:SnapToGrid>true</rd:SnapToGrid>
+  <RightMargin>0.5cm</RightMargin>
+  <LeftMargin>1.75cm</LeftMargin>
+  <BottomMargin>0.5cm</BottomMargin>
+  <rd:ReportID>bc6cbb9d-0ac8-4bf3-83e0-b2433822e20d</rd:ReportID>
+  <CodeModules>
+    <CodeModule>System.Web, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</CodeModule>
+  </CodeModules>
+  <PageWidth>21cm</PageWidth>
+  <DataSets>
+    <DataSet Name="origen1">
+      <Fields>
+        <Field Name="id">
+          <DataField>id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fechaCierre_ff">
+          <DataField>fechaCierre_ff</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="estadoTipoDocumento">
+          <DataField>estadoTipoDocumento</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="numero">
+          <DataField>numero</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="archivo">
+          <DataField>archivo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="equipo_serial">
+          <DataField>equipo_serial</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="observaciones">
+          <DataField>observaciones</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prefijo">
+          <DataField>prefijo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="numeroSOL">
+          <DataField>numeroSol</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prefijoSOL">
+          <DataField>prefijoSOL</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="numeroCON">
+          <DataField>numeroCon</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fechaOT">
+          <DataField>fechaOT</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fechaSOL">
+          <DataField>fechaSOL</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="enTaller">
+          <DataField>enTaller</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="marca">
+          <DataField>marca</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cliente">
+          <DataField>cliente</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="sucursal">
+          <DataField>sucursal</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="solicitante">
+          <DataField>solicitante</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="telefono">
+          <DataField>telefono</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ciudad">
+          <DataField>ciudad</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="servicio">
+          <DataField>servicio</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="modelo">
+          <DataField>modelo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="direccionUbicacion">
+          <DataField>direccionUbicacion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_equipo">
+          <DataField>id_equipo</DataField>
+          <rd:TypeName>System.Integer</rd:TypeName>
+        </Field>
+        <Field Name="contacto">
+          <DataField>contacto</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cargo">
+          <DataField>cargo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="direccion">
+          <DataField>direccion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fax">
+          <DataField>fax</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prioridadDocumento">
+          <DataField>prioridadDocumento</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="motivoServicio">
+          <DataField>motivoServicio</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="diagnosticoInicial">
+          <DataField>diagnosticoInicial</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="recomendaciones">
+          <DataField>recomendaciones</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="chip">
+          <DataField>chip</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="area">
+          <DataField>area</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ubicacion">
+          <DataField>ubicacion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen2">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="atributo">
+          <DataField>atributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="valor">
+          <DataField>valor</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="seccion">
+          <DataField>seccion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_aux">
+          <DataField>id_aux</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen3">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id">
+          <DataField>id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="num">
+          <DataField>num</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_itemDocumento_superior">
+          <DataField>id_itemDocumento_superior</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="itemDocumento">
+          <DataField>itemDocumento</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_catalogo">
+          <DataField>id_catalogo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cantidadPlaneado">
+          <DataField>cantidadPlaneado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="valorUnitarioPlaneado">
+          <DataField>valorUnitarioPlaneado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="subtotalPlaneado">
+          <DataField>subtotalPlaneado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="totalPlaneado">
+          <DataField>totalPlaneado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="cantidadEjecutado">
+          <DataField>cantidadEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="valorUnitarioEjecutado">
+          <DataField>valorUnitarioEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="subtotalEjecutado">
+          <DataField>subtotalEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="totalEjecutado">
+          <DataField>totalEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen4">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="contacto">
+          <DataField>contacto</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="telefonomovil">
+          <DataField>telefonomovil</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen5">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="atributo">
+          <DataField>atributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="valor">
+          <DataField>valor</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="seccion">
+          <DataField>seccion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_aux">
+          <DataField>id_aux</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen6">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="pruebaCheckList">
+          <DataField>pruebaCheckList</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="atributo">
+          <DataField>atributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_tipoAtributo">
+          <DataField>id_tipoAtributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="opcionAtributo">
+          <DataField>opcionAtributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="valor">
+          <DataField>valor</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="seccion">
+          <DataField>seccionAtributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_aux">
+          <DataField>id_aux</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="seleccionado">
+          <DataField>seleccionado</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen7">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="comentario">
+          <DataField>comentario</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen8">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="usuario">
+          <DataField>usuario</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="desde_fh">
+          <DataField>desde_fh</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="duracion">
+          <DataField>duracion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen9">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="usuario">
+          <DataField>usuario</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="desde_fh">
+          <DataField>desde_fh</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="duracion">
+          <DataField>duracion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="trabajos">
+          <DataField>trabajos</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen10">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="evaluacion">
+          <DataField>evaluacion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="pregunta">
+          <DataField>pregunta</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="opcionRespuesta">
+          <DataField>opcionRespuesta</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="activa">
+          <DataField>activa</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="id_aux">
+          <DataField>id_aux</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen11">
+      <Fields>
+        <Field Name="id_">
+          <DataField>id_</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="num">
+          <DataField>num</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cat_atributo_atributo">
+          <DataField>cat_atributo_atributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="documentoAtributo">
+          <DataField>documentoAtributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen12">
+      <Fields>
+        <Field Name="archivo">
+          <DataField>archivo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fecha">
+          <DataField>fecha</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="tabla">
+          <DataField>tabla</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="idObjeto">
+          <DataField>idObjeto</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="desripcion">
+          <DataField>descripcion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+  <Author>IDAE Soluciones</Author>
+  <Code> Public Shared Function opciones(ByVal p_str_opcion As String) As String
+        Dim r As String = getReporteID()
+        Dim t_ As String = System.Web.HttpContext.Current.Session("samm_opcionReporte_" &amp; r)
+        If Not t_ Is Nothing Then
+            If t_ = "" Then
+            Else
+                For Each t_str As String In t_.Split("|")
+                    If p_str_opcion.ToString() = t_str.Split(".")(0) Then
+                        Return t_str.Split(".")(1).ToString()
+                    End If
+                Next
+            End If
+        End If
+        Return "-1"
+    End Function
+
+    Public Shared Function imagen(ByVal p As String) As String
+        Return String.Concat("file:\\\\", System.Web.HttpContext.Current.Server.MapPath("~"), "\images\reportes\", p , ".jpg") 
+    End Function
+
+ Shared TextoCabecera As String = ""
+
+    Public Shared Function tituloReporte() As String
+       return System.Web.HttpContext.Current.Session("samm_tituloReporte")
+    End Function
+
+    Public Shared Function codigoReporte() As String
+       return System.Web.HttpContext.Current.Session("samm_codigoReporte") 
+    End Function
+           
+    Public Shared Function filtroReporte() As String
+    return System.Web.HttpContext.Current.Session("samm_filtroReporte")
+    End Function
+
+      Public Shared Function agrupamiento() As String
+            Dim t_ As String = System.Web.HttpContext.Current.Session("samm_agrupamiento")
+            If t_ &lt;&gt; "" Then
+                Return t_ &amp; ": "
+            Else
+                Return ""
+            End If
+        End Function
+
+    Shared TextoOTCabecera As String = ""
+
+    Public Shared Function getValorElemento(ByVal ReportItems As Object, ByVal item As String) As String
+        If TextoOTCabecera = "" Then
+            TextoOTCabecera = ReportItems(item).Value.ToString()
+        End If
+        Return TextoOTCabecera
+    End Function
+Shared numeroFila as Integer=0
+Public Shared Function getNumeroFila(ByVal id_catalogo as Integer) as String
+If id_catalogo&gt;0 Then
+numeroFila += 1
+Return numeroFila
+Else
+Return ""
+End If
+End Function
+
+    public shared function getReporteID() as String
+    Dim t_ As String = Web.HttpContext.Current.Request.QueryString("r")
+    return t_
+    End Function</Code>
+  <Width>18.3cm</Width>
+  <Body>
+    <ColumnSpacing>0cm</ColumnSpacing>
+    <ReportItems>
+      <List Name="list2">
+        <ZIndex>1</ZIndex>
+        <DataSetName>origen1</DataSetName>
+        <ReportItems>
+          <Rectangle Name="rectangle3">
+            <ZIndex>1</ZIndex>
+            <ReportItems>
+              <Line Name="line4">
+                <Top>4.1cm</Top>
+                <Width>18.1cm</Width>
+                <Style>
+                  <BorderColor>
+                    <Default>DarkGray</Default>
+                  </BorderColor>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                </Style>
+                <ZIndex>9</ZIndex>
+                <Height>0cm</Height>
+              </Line>
+              <Subreport Name="subreport2">
+                <Parameters>
+                  <Parameter Name="id_">
+                    <Value>=Fields!id_.Value</Value>
+                  </Parameter>
+                </Parameters>
+                <Top>4.4cm</Top>
+                <ReportName>OT</ReportName>
+                <ZIndex>8</ZIndex>
+              </Subreport>
+              <Line Name="line3">
+                <Top>3.1cm</Top>
+                <Width>18.1cm</Width>
+                <Style>
+                  <BorderColor>
+                    <Default>DarkGray</Default>
+                  </BorderColor>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                </Style>
+                <ZIndex>7</ZIndex>
+                <Height>0cm</Height>
+              </Line>
+              <Textbox Name="textbox9">
+                <Top>3.7cm</Top>
+                <Width>1.6cm</Width>
+                <Style>
+                  <BorderColor>
+                    <Default>White</Default>
+                  </BorderColor>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <FontWeight>700</FontWeight>
+                  <TextAlign>Left</TextAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>6</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>0.2cm</Left>
+                <Height>0.3cm</Height>
+                <Value>Area:</Value>
+              </Textbox>
+              <Textbox Name="textbox10">
+                <Top>3.7cm</Top>
+                <Width>3.4cm</Width>
+                <Style>
+                  <BorderColor>
+                    <Default>White</Default>
+                  </BorderColor>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>5</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>3cm</Left>
+                <Height>0.3cm</Height>
+                <Value>=Fields!cliente.Value</Value>
+              </Textbox>
+              <Textbox Name="textbox1">
+                <Top>3.2cm</Top>
+                <Width>2.7cm</Width>
+                <Style>
+                  <BorderColor>
+                    <Default>White</Default>
+                  </BorderColor>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <FontWeight>700</FontWeight>
+                  <TextAlign>Left</TextAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>4</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>0.2cm</Left>
+                <Height>0.3cm</Height>
+                <Value>Tipo de servicio:</Value>
+              </Textbox>
+              <Textbox Name="textbox103">
+                <Top>3.2cm</Top>
+                <Width>3.9cm</Width>
+                <Style>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>3</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>3cm</Left>
+                <Height>0.3cm</Height>
+                <Value>=Fields!servicio.Value</Value>
+              </Textbox>
+              <Rectangle Name="rectangle4">
+                <Left>3.6cm</Left>
+                <ZIndex>2</ZIndex>
+                <ReportItems>
+                  <Textbox Name="textbox20">
+                    <Top>1.7cm</Top>
+                    <Width>1.9cm</Width>
+                    <Style>
+                      <BorderColor>
+                        <Default>White</Default>
+                      </BorderColor>
+                      <FontFamily>Bahnschrift</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <FontWeight>700</FontWeight>
+                      <TextAlign>Left</TextAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                    </Style>
+                    <ZIndex>7</ZIndex>
+                    <CanGrow>true</CanGrow>
+                    <Left>0.175cm</Left>
+                    <Height>0.3cm</Height>
+                    <Value>Ubicación:</Value>
+                  </Textbox>
+                  <Textbox Name="textbox21">
+                    <Top>1.7cm</Top>
+                    <Width>5.4cm</Width>
+                    <Style>
+                      <BorderColor>
+                        <Default>White</Default>
+                      </BorderColor>
+                      <FontFamily>Bahnschrift</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <TextAlign>Left</TextAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                    </Style>
+                    <ZIndex>6</ZIndex>
+                    <CanGrow>true</CanGrow>
+                    <Left>2.175cm</Left>
+                    <Height>0.3cm</Height>
+                    <Value>=First(Fields!ubicacion.Value, "origen1")</Value>
+                  </Textbox>
+                  <Textbox Name="textbox14">
+                    <Top>0.7cm</Top>
+                    <Width>5.4cm</Width>
+                    <Style>
+                      <BorderColor>
+                        <Default>White</Default>
+                      </BorderColor>
+                      <FontFamily>Bahnschrift</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <TextAlign>Left</TextAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                    </Style>
+                    <ZIndex>5</ZIndex>
+                    <CanGrow>true</CanGrow>
+                    <Left>2.15cm</Left>
+                    <Height>0.3cm</Height>
+                    <Value>=First(Fields!modelo.Value, "origen1")</Value>
+                  </Textbox>
+                  <Textbox Name="textbox15">
+                    <Top>0.7cm</Top>
+                    <Width>1.9cm</Width>
+                    <Style>
+                      <BorderColor>
+                        <Default>White</Default>
+                      </BorderColor>
+                      <FontFamily>Bahnschrift</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <FontWeight>700</FontWeight>
+                      <TextAlign>Left</TextAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                    </Style>
+                    <ZIndex>4</ZIndex>
+                    <CanGrow>true</CanGrow>
+                    <Left>0.15cm</Left>
+                    <Height>0.3cm</Height>
+                    <Value>Modelo:</Value>
+                  </Textbox>
+                  <Textbox Name="textbox24">
+                    <Top>0.19551cm</Top>
+                    <Width>1.9cm</Width>
+                    <Style>
+                      <BorderColor>
+                        <Default>White</Default>
+                      </BorderColor>
+                      <FontFamily>Bahnschrift</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <FontWeight>700</FontWeight>
+                      <TextAlign>Left</TextAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                    </Style>
+                    <ZIndex>3</ZIndex>
+                    <CanGrow>true</CanGrow>
+                    <Left>0.15cm</Left>
+                    <Height>0.3cm</Height>
+                    <Value>Chip:</Value>
+                  </Textbox>
+                  <Textbox Name="txtOt">
+                    <Top>0.19551cm</Top>
+                    <Width>5.4cm</Width>
+                    <Style>
+                      <BorderColor>
+                        <Default>White</Default>
+                      </BorderColor>
+                      <FontFamily>Bahnschrift</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <TextAlign>Left</TextAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                    </Style>
+                    <ZIndex>2</ZIndex>
+                    <CanGrow>true</CanGrow>
+                    <Left>2.15cm</Left>
+                    <Height>0.3cm</Height>
+                    <Value>=First(Fields!chip.Value, "origen1")</Value>
+                  </Textbox>
+                  <Textbox Name="textbox22">
+                    <Top>1.2cm</Top>
+                    <Width>1.9cm</Width>
+                    <Style>
+                      <BorderColor>
+                        <Default>White</Default>
+                      </BorderColor>
+                      <FontFamily>Bahnschrift</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <FontWeight>700</FontWeight>
+                      <TextAlign>Left</TextAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                    </Style>
+                    <ZIndex>1</ZIndex>
+                    <CanGrow>true</CanGrow>
+                    <Left>0.15cm</Left>
+                    <Height>0.3cm</Height>
+                    <Value>Area:</Value>
+                  </Textbox>
+                  <Textbox Name="textbox23">
+                    <Top>1.2cm</Top>
+                    <Width>5.4cm</Width>
+                    <Style>
+                      <BorderColor>
+                        <Default>White</Default>
+                      </BorderColor>
+                      <FontFamily>Bahnschrift</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <TextAlign>Left</TextAlign>
+                      <PaddingLeft>2pt</PaddingLeft>
+                      <PaddingRight>2pt</PaddingRight>
+                    </Style>
+                    <CanGrow>true</CanGrow>
+                    <Left>2.15cm</Left>
+                    <Height>0.3cm</Height>
+                    <Value>=First(Fields!area.Value, "origen1")</Value>
+                  </Textbox>
+                </ReportItems>
+                <Top>0.8cm</Top>
+                <Width>7.75cm</Width>
+                <Height>2.1cm</Height>
+              </Rectangle>
+              <Textbox Name="textbox25">
+                <Top>0.8cm</Top>
+                <Width>6.4cm</Width>
+                <Style>
+                  <BorderColor>
+                    <Default>DimGray</Default>
+                  </BorderColor>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <TextAlign>Left</TextAlign>
+                  <VerticalAlign>Middle</VerticalAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>1</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>11.6cm</Left>
+                <Height>2.1cm</Height>
+                <Value>=Fields!observaciones.Value</Value>
+              </Textbox>
+              <Image Name="image1">
+                <Sizing>FitProportional</Sizing>
+                <Top>0.8cm</Top>
+                <Width>3.1cm</Width>
+                <Source>External</Source>
+                <Style />
+                <Left>0.1cm</Left>
+                <Height>2.2cm</Height>
+                <Value>="https://wetrack.softwaresamm.com/clublagartos/archivos/equ_equipo/" &amp; Fields!id_.Value &amp; "/" &amp; Fields!archivo.Value</Value>
+              </Image>
+            </ReportItems>
+            <Top>2.2cm</Top>
+            <Style>
+              <BackgroundColor>White</BackgroundColor>
+              <BorderColor>
+                <Default>DarkGray</Default>
+              </BorderColor>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+          </Rectangle>
+          <Rectangle Name="rectangle1">
+            <ReportItems>
+              <Textbox Name="textbox13">
+                <Top>1.6cm</Top>
+                <Width>8.3cm</Width>
+                <Style>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <TextAlign>Center</TextAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>7</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>5.6cm</Left>
+                <Height>0.3cm</Height>
+                <Value>=Format(Fields!fechaOT.Value,"dd-MM-yyyy HH:mm")</Value>
+              </Textbox>
+              <Line Name="line2">
+                <Width>0cm</Width>
+                <Style>
+                  <BorderColor>
+                    <Default>DarkGray</Default>
+                  </BorderColor>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                </Style>
+                <ZIndex>6</ZIndex>
+                <Left>14cm</Left>
+                <Height>2cm</Height>
+              </Line>
+              <Line Name="line1">
+                <Width>0cm</Width>
+                <Style>
+                  <BorderColor>
+                    <Default>DarkGray</Default>
+                  </BorderColor>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                </Style>
+                <ZIndex>5</ZIndex>
+                <Left>5.5cm</Left>
+                <Height>2cm</Height>
+              </Line>
+              <Image Name="image2">
+                <Sizing>FitProportional</Sizing>
+                <Top>0.3cm</Top>
+                <Width>5.4cm</Width>
+                <Source>External</Source>
+                <Style />
+                <ZIndex>4</ZIndex>
+                <Height>1.5cm</Height>
+                <Value>=code.imagen("cabecera")</Value>
+              </Image>
+              <Textbox Name="textbox6">
+                <Top>0.9cm</Top>
+                <Width>3.2cm</Width>
+                <Style>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <TextAlign>Center</TextAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop>
+                  <PaddingBottom>2pt</PaddingBottom>
+                </Style>
+                <ZIndex>3</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>14.5cm</Left>
+                <Height>0.5cm</Height>
+                <Value>="FC-" &amp; IIF(Cint(code.getReporteID())&lt;100,"0","") &amp; IIF(Cint(code.getReporteID())&lt;10,"0","") &amp; code.getReporteID()</Value>
+              </Textbox>
+              <Textbox Name="textbox3">
+                <Width>8.5cm</Width>
+                <Style>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>14pt</FontSize>
+                  <FontWeight>700</FontWeight>
+                  <TextAlign>Center</TextAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop>
+                  <PaddingBottom>2pt</PaddingBottom>
+                </Style>
+                <ZIndex>2</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>5.5cm</Left>
+                <Height>0.75cm</Height>
+                <Value>=UCase(code.tituloReporte())</Value>
+              </Textbox>
+              <Textbox Name="textbox5">
+                <Top>0.6cm</Top>
+                <Width>3.2cm</Width>
+                <Style>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <TextAlign>Center</TextAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>1</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Left>14.45cm</Left>
+                <Height>0.3cm</Height>
+                <Value>Version 1</Value>
+              </Textbox>
+              <Textbox Name="textbox7">
+                <Top>0.8cm</Top>
+                <Width>8.3cm</Width>
+                <Style>
+                  <FontFamily>Bahnschrift</FontFamily>
+                  <FontSize>14pt</FontSize>
+                  <FontWeight>700</FontWeight>
+                  <TextAlign>Center</TextAlign>
+                  <VerticalAlign>Middle</VerticalAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop>
+                  <PaddingBottom>2pt</PaddingBottom>
+                </Style>
+                <CanGrow>true</CanGrow>
+                <Left>5.6cm</Left>
+                <Height>0.7cm</Height>
+                <Value>=Fields!prefijo.Value &amp; " - " &amp; Fields!numero.Value</Value>
+              </Textbox>
+            </ReportItems>
+            <Style>
+              <BorderColor>
+                <Default>DarkGray</Default>
+              </BorderColor>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+            </Style>
+            <Height>2.1cm</Height>
+          </Rectangle>
+        </ReportItems>
+        <Top>0.6cm</Top>
+      </List>
+      <Textbox Name="textbox2">
+        <Style>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <CanGrow>true</CanGrow>
+        <Height>0.5cm</Height>
+        <Value>=code.filtroReporte()</Value>
+      </Textbox>
+    </ReportItems>
+    <Height>9.4cm</Height>
+  </Body>
+  <Language>es-CO</Language>
+  <PageFooter>
+    <PrintOnFirstPage>true</PrintOnFirstPage>
+    <ReportItems>
+      <Textbox Name="textbox34PIE">
+        <Top>0.1cm</Top>
+        <Width>1.5cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>3</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>15.5cm</Left>
+        <Value>=Globals!PageNumber &amp; " de " &amp; Globals!TotalPages</Value>
+      </Textbox>
+      <Textbox Name="textbox10PIE">
+        <Top>0.1cm</Top>
+        <Width>0.95cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Right</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>2</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>5.70938in</Left>
+        <Value>Página:</Value>
+      </Textbox>
+      <Textbox Name="textbox11PIE">
+        <Top>0.1cm</Top>
+        <Width>2.1cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Right</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>1</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Value>Fecha </Value>
+      </Textbox>
+      <Textbox Name="textbox12PIE">
+        <Top>0.1cm</Top>
+        <Width>3.7cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <CanGrow>true</CanGrow>
+        <Left>2.3cm</Left>
+        <Value>=Globals!ExecutionTime</Value>
+      </Textbox>
+    </ReportItems>
+    <Height>0.53492cm</Height>
+    <PrintOnLastPage>true</PrintOnLastPage>
+  </PageFooter>
+  <PageHeight>28cm</PageHeight>
+</Report>

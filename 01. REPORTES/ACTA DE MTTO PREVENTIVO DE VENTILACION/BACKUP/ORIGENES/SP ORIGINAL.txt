@@ -1,0 +1,121 @@
+ALTER PROCEDURE [dbo].[for_unDocumentoOt_OT]
+    @p_desde_fh as smalldatetime = null,
+    @p_desde_fh_b as smalldatetime = null,
+    @p_equipo as INT = 0,
+    @p_tercero as INT = 0,    
+    @p_sucursal as INT = 0,        
+    @p_zona as INT = 0,
+    @p_contrato as INT = 0,
+    @p_departamentoSolicitud as INT = 0,
+    @p_tiposervicio as INT = 0,
+    @p_id as INT = 0,
+    @p_documento_ot as INT = 0,
+    @p_proveedor as int =0,
+    @p_esProveedor as bit =null,
+    @p_eid varchar(100)
+AS
+BEGIN
+
+SELECT DISTINCT TOP 1  
+    doc_documento.id as id__, 
+    cnt_contrato.numero as numeroCon,
+    doc_documento.documento_numero AS numero,
+    doc_documento.fecha_fh AS fechaOT,
+    doc_documento_padre.prefijo as prefijoSOL,
+    doc_documento_padre.documento_numero AS numeroSOL,
+    doc_documento_padre.fecha_fh AS fechaSOL, 
+    doc_documento.subtotal,
+    doc_documento.descuento,
+    doc_documento.iva,
+    doc_documento.total,
+
+    -- 🔥 FIRMA (NUEVO MODELO SAMM)
+    firma.id_ObjImagen,
+
+    [cat_catalogo].descripcion AS observaciones,
+    doc_subtipoDocumento.prefijo, 
+    ter_tercero.tercero AS cliente,
+    ter_sucursal.sucursal,
+    ter_tercero.direccion as dir,
+    ter_tercero.fax,
+
+    [doc_documento.ot].id_usuario_coordinador,
+    doc_documento.id_usuario_asignado as id_tecnico,
+
+    coordinador.nombre as coordinador,
+    tecnico.nombre as tecnico,
+
+    [doc_documento.ot].motivoServicio,
+    [doc_documento.ot].enTaller,
+    [doc_documento.ot].telefono,
+    [doc_documento.ot].contacto,
+
+    gen_zona.zona AS ciudad,
+    gen_tipoServicio.tipoServicio AS servicio
+
+FROM doc_documento 
+
+INNER JOIN [doc_documento.ot] 
+    ON doc_documento.id = [doc_documento.ot].id 
+
+INNER JOIN equ_equipo 
+    ON [doc_documento.ot].id_equipo = equ_equipo.id 
+
+INNER JOIN gen_tipoServicio 
+    ON [doc_documento.ot].id_tipoServicio = gen_tipoServicio.id 
+
+INNER JOIN seg_usuario as coordinador 
+    ON coordinador.id = [doc_documento.ot].id_usuario_coordinador 
+
+INNER JOIN seg_usuario as tecnico 
+    ON tecnico.id = doc_documento.id_usuario_asignado 
+
+INNER JOIN ter_sucursal 
+    ON [doc_documento.ot].id_sucursal = ter_sucursal.id 
+
+INNER JOIN gen_zona 
+    ON [doc_documento.ot].id_zona = gen_zona.id 
+
+INNER JOIN ter_tercero 
+    ON ter_sucursal.id_tercero = ter_tercero.id 
+
+INNER JOIN doc_subtipoDocumento 
+    ON doc_documento.id_subtipoDocumento = doc_subtipoDocumento.id 
+
+INNER JOIN doc_documento AS doc_documento_padre 
+    ON doc_documento.id_documento = doc_documento_padre.id 
+
+INNER JOIN cnt_contrato 
+    ON cnt_contrato.id = [doc_documento.ot].id_contrato 
+
+INNER JOIN [cat_catalogo.equipo] 
+    ON [cat_catalogo.equipo].id = equ_equipo.[id_catalogo.equipo] 
+
+INNER JOIN cat_catalogo 
+    ON cat_catalogo.id = [cat_catalogo.equipo].id 
+
+-- 🔥 FIRMA USANDO id_ObjImagen (FORMA CORRECTA SAMM)
+OUTER APPLY (
+    SELECT TOP 1 
+        ea2.id AS id_ObjImagen
+    FROM equ_equipoAtributo ea2
+    INNER JOIN gen_firma gf
+        ON gf.idobjeto = ea2.id
+       AND gf.tabla = 'equ_equipoAtributo'
+       AND (gf.active = 1 OR gf.active IS NULL)
+    WHERE ea2.id_equipo = equ_equipo.id
+      AND ea2.[id_documento.ot] = doc_documento.id
+      AND ea2.id_atributo = 149
+      AND (ea2.active = 1 OR ea2.active IS NULL)
+    ORDER BY ea2.id DESC
+) firma
+
+WHERE
+    (@p_id = 0 or doc_documento.id = @p_id)
+    AND (@p_documento_ot = 0 or doc_documento.id = @p_documento_ot)
+    AND (@p_desde_fh is null or doc_documento.fecha_fh >= @p_desde_fh)
+    AND (@p_desde_fh_b is null or doc_documento.fecha_fh <= @p_desde_fh_b)
+    AND doc_documento.active = 1
+    AND doc_documento.eid like @p_eid + '%'
+
+END

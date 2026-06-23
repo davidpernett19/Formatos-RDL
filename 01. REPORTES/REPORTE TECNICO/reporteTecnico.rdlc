@@ -1,0 +1,3002 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources>
+    <DataSource Name="samm_web">
+      <rd:DataSourceID>27368cf2-831e-4b78-9d6e-8466a061582c</rd:DataSourceID>
+      <DataSourceReference>samm_web</DataSourceReference>
+    </DataSource>
+  </DataSources>
+  <InteractiveHeight>27.7cm</InteractiveHeight>
+  <rd:DrawGrid>true</rd:DrawGrid>
+  <InteractiveWidth>19cm</InteractiveWidth>
+  <rd:GridSpacing>0.1cm</rd:GridSpacing>
+  <rd:SnapToGrid>true</rd:SnapToGrid>
+  <RightMargin>0.5cm</RightMargin>
+  <LeftMargin>2cm</LeftMargin>
+  <PageHeader>
+    <PrintOnFirstPage>true</PrintOnFirstPage>
+    <ReportItems>
+      <Textbox Name="txt_version">
+        <Top>0.7cm</Top>
+        <Width>2.9cm</Width>
+        <Style>
+          <FontSize>8pt</FontSize>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>4</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>15.1cm</Left>
+        <Height>0.5cm</Height>
+        <Value>="FC-" &amp; IIF(Cint(code.getReporteID())&lt;100,"0","") &amp; IIF(Cint(code.getReporteID())&lt;10,"0","") &amp; code.getReporteID()</Value>
+      </Textbox>
+      <Textbox Name="txt_version_">
+        <Top>0.4cm</Top>
+        <Width>2.9cm</Width>
+        <Style>
+          <FontSize>8pt</FontSize>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+        </Style>
+        <ZIndex>3</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>15.1cm</Left>
+        <Height>0.3cm</Height>
+        <Value>Version 1</Value>
+      </Textbox>
+      <Image Name="image1">
+        <Sizing>FitProportional</Sizing>
+        <Width>6cm</Width>
+        <Source>External</Source>
+        <Style />
+        <ZIndex>2</ZIndex>
+        <Value>=code.imagen("cabecera")</Value>
+      </Image>
+      <Textbox Name="txtTitulo">
+        <Top>0.1cm</Top>
+        <Width>8.1cm</Width>
+        <Style>
+          <FontSize>14pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>1</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>6.15cm</Left>
+        <Height>0.75cm</Height>
+        <Value>=UCase(code.tituloReporte())</Value>
+      </Textbox>
+      <Textbox Name="textbox1">
+        <Top>0.8cm</Top>
+        <Width>8cm</Width>
+        <Style>
+          <BorderColor>
+            <Default>White</Default>
+          </BorderColor>
+          <FontSize>14pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+        </Style>
+        <CanGrow>true</CanGrow>
+        <Left>6.2cm</Left>
+        <Height>0.6cm</Height>
+        <Value>=code.getValorElemento(ReportItems,"txtOt")</Value>
+      </Textbox>
+    </ReportItems>
+    <Height>1.5cm</Height>
+    <PrintOnLastPage>true</PrintOnLastPage>
+  </PageHeader>
+  <BottomMargin>0.5cm</BottomMargin>
+  <rd:ReportID>bc6cbb9d-0ac8-4bf3-83e0-b2433822e20d</rd:ReportID>
+  <CodeModules>
+    <CodeModule>System.Web, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</CodeModule>
+  </CodeModules>
+  <PageWidth>21cm</PageWidth>
+  <DataSets>
+    <DataSet Name="origen1">
+      <Fields>
+        <Field Name="id">
+          <DataField>id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="imgenURL">
+          <DataField>imgenURL</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="numero">
+          <DataField>numero</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prefijo">
+          <DataField>prefijo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="numeroSOL">
+          <DataField>numeroSol</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prefijoSOL">
+          <DataField>prefijoSOL</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="numeroCON">
+          <DataField>numeroCon</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fechaOT">
+          <DataField>fechaOT</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fechaSOL">
+          <DataField>fechaSOL</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="enTaller">
+          <DataField>enTaller</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="marca">
+          <DataField>marca</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="serial">
+          <DataField>serial</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cliente">
+          <DataField>cliente</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="sucursal">
+          <DataField>sucursal</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="solicitante">
+          <DataField>solicitante</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="telefono">
+          <DataField>telefono</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ciudad">
+          <DataField>ciudad</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="servicio">
+          <DataField>servicio</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="equipo">
+          <DataField>equipo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="modelo">
+          <DataField>modelo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="direccionUbicacion">
+          <DataField>direccionUbicacion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_equipo">
+          <DataField>id_equipo</DataField>
+          <rd:TypeName>System.Integer</rd:TypeName>
+        </Field>
+        <Field Name="horometroActual">
+          <DataField>horometroActual</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="contacto">
+          <DataField>contacto</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cargo">
+          <DataField>cargo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="direccion">
+          <DataField>direccion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fax">
+          <DataField>fax</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="prioridadDocumento">
+          <DataField>prioridadDocumento</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="motivoServicio">
+          <DataField>motivoServicio</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="compromisos">
+          <DataField>compromisos</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="diagnosticoInicial">
+          <DataField>diagnosticoInicial</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="recomendaciones">
+          <DataField>recomendaciones</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="trabajos">
+          <DataField>trabajos</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen2">
+      <Fields>
+        <Field Name="atributo">
+          <DataField>atributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="valor">
+          <DataField>valor</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="seccion">
+          <DataField>seccion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen3">
+      <Fields>
+        <Field Name="id">
+          <DataField>id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="num">
+          <DataField>num</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_itemDocumento_superior">
+          <DataField>id_itemDocumento_superior</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="itemDocumento">
+          <DataField>itemDocumento</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_catalogo">
+          <DataField>id_catalogo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cantidadEjecutado">
+          <DataField>cantidadEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="valorUnitarioEjecutado">
+          <DataField>valorUnitarioEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="subtotalEjecutado">
+          <DataField>subtotalEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="totalEjecutado">
+          <DataField>totalEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="dtoEjecutado">
+          <DataField>dtoEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="ivaEjecutado">
+          <DataField>ivaEjecutado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+        <Field Name="cantidadPlaneado">
+          <DataField>cantidadPlaneado</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen4">
+      <Fields>
+        <Field Name="contacto">
+          <DataField>contacto</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="telefonomovil">
+          <DataField>telefonomovil</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen5">
+      <Fields>
+        <Field Name="atributo">
+          <DataField>atributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="valor">
+          <DataField>valor</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="seccion">
+          <DataField>seccion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen6">
+      <Fields>
+        <Field Name="pruebaCheckList">
+          <DataField>pruebaCheckList</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="atributo">
+          <DataField>atributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="id_tipoAtributo">
+          <DataField>id_tipoAtributo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="valor">
+          <DataField>valor</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="seccion">
+          <DataField>seccion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen7">
+      <Fields>
+        <Field Name="usuario">
+          <DataField>usuario</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="desde_fh">
+          <DataField>desde_fh</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="duracion">
+          <DataField>duracion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+    <DataSet Name="origen8">
+      <Fields>
+        <Field Name="usuario">
+          <DataField>usuario</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="desde_fh">
+          <DataField>desde_fh</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="duracion">
+          <DataField>duracion</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="trabajos">
+          <DataField>trabajos</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>samm_web</DataSourceName>
+        <CommandText />
+      </Query>
+    </DataSet>
+  </DataSets>
+  <Author>IDAE Soluciones</Author>
+  <Code> Public Shared Function opciones(ByVal p_str_opcion As String) As String
+        Dim r As String = getReporteID()
+        Dim t_ As String = System.Web.HttpContext.Current.Session("samm_opcionReporte_" &amp; r)
+    If Not t_ Is Nothing Then
+    If t_ = "" Then
+    Else
+    For Each t_str As String In t_.Split("|")
+    If p_str_opcion.ToString() = t_str.Split(".")(0) Then
+    Return t_str.Split(".")(1).ToString()
+    End If
+    Next
+    End If
+    End If
+    Return "-1"
+    End Function
+
+    Public Shared Function imagen(ByVal p As String) As String
+    Return String.Concat("file:\\\\", System.Web.HttpContext.Current.Server.MapPath("~"), "\images\reportes\", p , ".jpg")
+    End Function
+
+    Shared TextoCabecera As String = ""
+
+    Public Shared Function tituloReporte() As String
+    return System.Web.HttpContext.Current.Session("samm_tituloReporte")
+    End Function
+
+    Public Shared Function codigoReporte() As String
+    return System.Web.HttpContext.Current.Session("samm_codigoReporte")
+    End Function
+
+    Public Shared Function filtroReporte() As String
+    return System.Web.HttpContext.Current.Session("samm_filtroReporte")
+    End Function
+
+    Public Shared Function agrupamiento() As String
+    Dim t_ As String = System.Web.HttpContext.Current.Session("samm_agrupamiento")
+    If t_ &lt;&gt; "" Then
+                Return t_ &amp; ": "
+            Else
+                Return ""
+            End If
+        End Function
+
+    Shared TextoOTCabecera As String = ""
+
+    Public Shared Function getValorElemento(ByVal ReportItems As Object, ByVal item As String) As String
+        If TextoOTCabecera = "" Then
+            TextoOTCabecera = ReportItems(item).Value.ToString()
+        End If
+        Return TextoOTCabecera
+    End Function
+
+Shared numeroFila as Integer=0
+Public Shared Function getNumeroFila(ByVal id_catalogo as Integer) as String
+If id_catalogo&gt;0 Then
+numeroFila += 1
+Return numeroFila
+Else
+Return ""
+End If
+End Function
+
+    public shared function getReporteID() as String
+    Dim t_ As String = Web.HttpContext.Current.Request.QueryString("r")
+    return t_
+    End Function
+
+     Public Shared Function imagenFirma(ByVal p As String) As String
+        Return String.Concat("http://", _
+         System.Web.HttpContext.Current.Request.Url.Host, _
+         ":", System.Web.HttpContext.Current.Request.Url.Port, _
+        System.Web.HttpContext.Current.Request.ApplicationPath, _
+        "/archivos/temp/", p, ".jpg")
+    End Function</Code>
+  <Width>18.4cm</Width>
+  <Body>
+    <ColumnSpacing>0cm</ColumnSpacing>
+    <ReportItems>
+      <Rectangle Name="rectangle18">
+        <ZIndex>10</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("DI")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <Textbox Name="textbox8">
+            <Width>6.9cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>5.9cm</Left>
+            <Height>0.5cm</Height>
+            <Value>=UCase(code.opciones("DI"))</Value>
+          </Textbox>
+          <Line Name="line10">
+            <Top>0.5cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox113">
+            <Visibility>
+              <Hidden>=IIF(First(Fields!id.Value, "origen1")&lt;&gt;-1,false,true)</Hidden>
+            </Visibility>
+            <Top>0.6cm</Top>
+            <Width>18.2cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Height>0.6cm</Height>
+            <Value>=(First(Fields!diagnosticoInicial.Value, "origen1")).replace(chr(10),vbCRLF)</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>8cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>1.3cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle15">
+        <ZIndex>9</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("TA")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <List Name="list4">
+            <ZIndex>2</ZIndex>
+            <DataSetName>origen7</DataSetName>
+            <ReportItems>
+              <Textbox Name="textbox98">
+                <Width>10.1cm</Width>
+                <Style>
+                  <FontSize>8pt</FontSize>
+                  <TextAlign>Left</TextAlign>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <CanGrow>true</CanGrow>
+                <Left>0.1cm</Left>
+                <Height>0.3cm</Height>
+                <Value>=Fields!usuario.Value</Value>
+              </Textbox>
+            </ReportItems>
+            <Top>0.6cm</Top>
+            <Width>18.2cm</Width>
+          </List>
+          <Textbox Name="textbox62">
+            <Width>6.9cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>5.9cm</Left>
+            <Height>0.5cm</Height>
+            <Value>=UCase(code.opciones("TA"))</Value>
+          </Textbox>
+          <Line Name="line24">
+            <Top>0.5cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <Height>0cm</Height>
+          </Line>
+        </ReportItems>
+        <Top>10.7cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>1cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle8">
+        <ZIndex>8</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("SF")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <Image Name="image2">
+            <Sizing>Fit</Sizing>
+            <Visibility>
+              <Hidden>=iif(First(Fields!imgenURL.Value, "origen1").ToString &lt;&gt; "",false,true)</Hidden>
+            </Visibility>
+            <Top>0.7cm</Top>
+            <Width>7.9cm</Width>
+            <Source>External</Source>
+            <Style />
+            <ZIndex>11</ZIndex>
+            <Left>10.1cm</Left>
+            <Height>2.69259cm</Height>
+            <Value>=First(Fields!imgenURL.Value, "origen1")</Value>
+          </Image>
+          <Rectangle Name="rectangle9">
+            <Left>0.3cm</Left>
+            <ZIndex>10</ZIndex>
+            <ReportItems>
+              <Line Name="line31">
+                <Width>0cm</Width>
+                <Style>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                  <BorderWidth>
+                    <Default>0.5pt</Default>
+                  </BorderWidth>
+                </Style>
+                <ZIndex>8</ZIndex>
+                <Left>5.3cm</Left>
+                <Height>1.4cm</Height>
+              </Line>
+              <Textbox Name="textbox56">
+                <Top>1.5cm</Top>
+                <Width>2.1cm</Width>
+                <Style>
+                  <FontSize>8pt</FontSize>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>7</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Value>NOMBRE:</Value>
+              </Textbox>
+              <Line Name="line21">
+                <Width>0cm</Width>
+                <Style>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                  <BorderWidth>
+                    <Default>0.5pt</Default>
+                  </BorderWidth>
+                </Style>
+                <ZIndex>6</ZIndex>
+                <Left>2.4cm</Left>
+              </Line>
+              <Line Name="line20">
+                <Top>0.9cm</Top>
+                <Style>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                  <BorderWidth>
+                    <Default>0.5pt</Default>
+                  </BorderWidth>
+                </Style>
+                <ZIndex>5</ZIndex>
+                <Height>0cm</Height>
+              </Line>
+              <Line Name="line19">
+                <Top>0.5cm</Top>
+                <Style>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                  <BorderWidth>
+                    <Default>0.5pt</Default>
+                  </BorderWidth>
+                </Style>
+                <ZIndex>4</ZIndex>
+                <Height>0cm</Height>
+              </Line>
+              <Textbox Name="textbox54">
+                <Top>0.1cm</Top>
+                <Width>1.5cm</Width>
+                <Style>
+                  <FontSize>8pt</FontSize>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>3</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Height>0.3cm</Height>
+                <Value>H. INICIO</Value>
+              </Textbox>
+              <Textbox Name="textbox55">
+                <Top>0.5cm</Top>
+                <Width>1cm</Width>
+                <Style>
+                  <FontSize>8pt</FontSize>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>2</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Height>0.3cm</Height>
+                <Value>H.FIN:</Value>
+              </Textbox>
+              <Textbox Name="textbox75">
+                <Top>1cm</Top>
+                <Width>2.1cm</Width>
+                <Style>
+                  <FontSize>8pt</FontSize>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <ZIndex>1</ZIndex>
+                <CanGrow>true</CanGrow>
+                <Height>0.3cm</Height>
+                <Value>FECHA:</Value>
+              </Textbox>
+              <Line Name="line32">
+                <Top>1.4cm</Top>
+                <Style>
+                  <BorderStyle>
+                    <Default>Solid</Default>
+                  </BorderStyle>
+                  <BorderWidth>
+                    <Default>0.5pt</Default>
+                  </BorderWidth>
+                </Style>
+                <Height>0cm</Height>
+              </Line>
+            </ReportItems>
+            <Top>1.2cm</Top>
+            <Width>8.4cm</Width>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <Height>1.8cm</Height>
+          </Rectangle>
+          <Textbox Name="textbox48">
+            <rd:DefaultName>textbox48</rd:DefaultName>
+            <Top>0.7cm</Top>
+            <Width>2.5cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>9</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.9cm</Left>
+            <Height>0.5cm</Height>
+            <Value>Desplazamiento</Value>
+          </Textbox>
+          <Line Name="line22">
+            <Top>3.9cm</Top>
+            <Width>8.9cm</Width>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>8</ZIndex>
+            <Left>0.3cm</Left>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox57">
+            <Top>3.4cm</Top>
+            <Width>1.5cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>7</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>0.3cm</Left>
+            <Height>0.5cm</Height>
+            <Value>FIRMA</Value>
+          </Textbox>
+          <Line Name="line18">
+            <Top>3.9cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>6</ZIndex>
+            <Left>9.9cm</Left>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox53">
+            <Top>3.9cm</Top>
+            <Width>1.8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>5</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>10cm</Left>
+            <Height>0.5cm</Height>
+            <Value>NOMBRE</Value>
+          </Textbox>
+          <Textbox Name="textbox51">
+            <Width>4.1cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>4</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>9.3cm</Left>
+            <Height>0.6cm</Height>
+            <Value>Encargado cliente</Value>
+          </Textbox>
+          <Textbox Name="textbox50">
+            <rd:DefaultName>textbox50</rd:DefaultName>
+            <Width>4.1cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>3</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>0.3cm</Left>
+            <Height>0.6cm</Height>
+            <Value>Técnico Mantenimiento:</Value>
+          </Textbox>
+          <Textbox Name="textbox49">
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Width>4.1cm</Width>
+            <Style>
+              <BackgroundColor>Gray</BackgroundColor>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>13.6cm</Left>
+            <Height>0.6cm</Height>
+            <Value>=code.opciones("SF")</Value>
+          </Textbox>
+          <Textbox Name="textbox52">
+            <Top>3.4cm</Top>
+            <Width>1.6cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>10cm</Left>
+            <Height>0.5cm</Height>
+            <Value>FIRMA</Value>
+          </Textbox>
+          <Textbox Name="textbox71">
+            <Top>0.7cm</Top>
+            <Width>2.5cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Left>5.8cm</Left>
+            <Height>0.5cm</Height>
+            <Value>Trabajos</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>16.6cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>4.5cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle5">
+        <ZIndex>7</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("CG")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <List Name="list3">
+            <ZIndex>1</ZIndex>
+            <DataSetName>origen2</DataSetName>
+            <ReportItems>
+              <Subreport Name="subreport1">
+                <Parameters>
+                  <Parameter Name="seccion">
+                    <Value>=Fields!seccion.Value</Value>
+                  </Parameter>
+                </Parameters>
+                <Top>0.4cm</Top>
+                <ReportName>subCG</ReportName>
+                <ZIndex>1</ZIndex>
+              </Subreport>
+              <Textbox Name="textbox45">
+                <rd:DefaultName>textbox45</rd:DefaultName>
+                <Width>8.1cm</Width>
+                <Style>
+                  <FontSize>8pt</FontSize>
+                  <FontWeight>700</FontWeight>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <CanGrow>true</CanGrow>
+                <Height>0.3cm</Height>
+                <Value>=Fields!seccion.Value</Value>
+              </Textbox>
+            </ReportItems>
+            <Top>0.4cm</Top>
+            <Grouping Name="list3_ListControl">
+              <GroupExpressions>
+                <GroupExpression>=Fields!seccion.Value</GroupExpression>
+              </GroupExpressions>
+            </Grouping>
+            <Height>0.9cm</Height>
+          </List>
+          <Textbox Name="textbox4">
+            <Width>9.1cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>=code.opciones("CG")</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>3.6cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>1.4cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle12">
+        <ZIndex>6</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("VM")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <Textbox Name="textbox60">
+            <Width>6.9cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>5.925cm</Left>
+            <Height>0.6cm</Height>
+            <Value>=UCase(code.opciones("VM"))</Value>
+          </Textbox>
+          <Line Name="line28">
+            <Top>0.6cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <List Name="list6">
+            <DataSetName>origen6</DataSetName>
+            <ReportItems>
+              <Subreport Name="subreport2">
+                <Parameters>
+                  <Parameter Name="seccion">
+                    <Value>=Fields!seccion.Value</Value>
+                  </Parameter>
+                </Parameters>
+                <Top>0.5cm</Top>
+                <ReportName>subVM</ReportName>
+                <ZIndex>1</ZIndex>
+              </Subreport>
+              <Textbox Name="textbox46">
+                <Width>8.1cm</Width>
+                <Style>
+                  <FontSize>8pt</FontSize>
+                  <FontWeight>700</FontWeight>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                </Style>
+                <CanGrow>true</CanGrow>
+                <Height>0.4cm</Height>
+                <Value>=Fields!seccion.Value</Value>
+              </Textbox>
+            </ReportItems>
+            <Top>0.6cm</Top>
+            <Grouping Name="list6_ListControl">
+              <GroupExpressions>
+                <GroupExpression>=Fields!seccion.Value</GroupExpression>
+              </GroupExpressions>
+            </Grouping>
+            <Height>1cm</Height>
+          </List>
+        </ReportItems>
+        <Top>5cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>1.7cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle4">
+        <ZIndex>5</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("RE")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <Textbox Name="textbox44">
+            <Width>6.9cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>5.9cm</Left>
+            <Height>0.6cm</Height>
+            <Value>=UCase(code.opciones("RE"))</Value>
+          </Textbox>
+          <Line Name="line7">
+            <Top>0.6cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox59">
+            <Visibility>
+              <Hidden>=IIF(First(Fields!id.Value, "origen1")&lt;&gt;-1,false,true)</Hidden>
+            </Visibility>
+            <Top>0.6cm</Top>
+            <Width>18.2cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Height>0.6cm</Height>
+            <Value>=(First(Fields!recomendaciones.Value, "origen1")).replace(chr(10),vbCRLF)</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>11.7cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>1.3cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle2">
+        <ZIndex>4</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("MS")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <Textbox Name="textbox40">
+            <rd:DefaultName>textbox40</rd:DefaultName>
+            <Visibility>
+              <Hidden>=IIF(First(Fields!id.Value, "origen1")&lt;&gt;-1,false,true)</Hidden>
+            </Visibility>
+            <Top>0.7cm</Top>
+            <Width>18cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.5cm</Height>
+            <Value>=(First(Fields!motivoServicio.Value, "origen1")).replace(chr(10),vbCRLF)</Value>
+          </Textbox>
+          <Textbox Name="textbox39">
+            <rd:DefaultName>textbox39</rd:DefaultName>
+            <Width>6.9cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>5.9cm</Left>
+            <Height>0.6cm</Height>
+            <Value>=UCase(code.opciones("MS"))</Value>
+          </Textbox>
+          <Line Name="line5">
+            <Top>0.6cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <Height>0cm</Height>
+          </Line>
+        </ReportItems>
+        <Top>6.7cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>1.3cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle1">
+        <ZIndex>3</ZIndex>
+        <ReportItems>
+          <Textbox Name="textbox6">
+            <Top>0.1cm</Top>
+            <Width>3.2cm</Width>
+            <Style>
+              <BorderColor>
+                <Bottom>Black</Bottom>
+              </BorderColor>
+              <BorderStyle>
+                <Bottom>Solid</Bottom>
+              </BorderStyle>
+              <BorderWidth>
+                <Bottom>0.5pt</Bottom>
+              </BorderWidth>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>51</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.7cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=IIF(First(Fields!solicitante.Value, "origen1")&lt;&gt;"","",First(Fields!prefijoSOL.Value, "origen1") &amp; " - " &amp; First(Fields!numeroSOL.Value, "origen1"))</Value>
+          </Textbox>
+          <Textbox Name="textbox9">
+            <Top>0.1cm</Top>
+            <Width>1.6cm</Width>
+            <Style>
+              <BorderColor>
+                <Bottom>Black</Bottom>
+              </BorderColor>
+              <BorderStyle>
+                <Bottom>Solid</Bottom>
+              </BorderStyle>
+              <BorderWidth>
+                <Bottom>0.5pt</Bottom>
+              </BorderWidth>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>50</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>11.1cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=IIF(First(Fields!solicitante.Value, "origen1")="","",First(Fields!prefijoSOL.Value, "origen1") &amp; " - " &amp; First(Fields!numeroSOL.Value, "origen1"))</Value>
+          </Textbox>
+          <Textbox Name="textbox69">
+            <Top>2.9cm</Top>
+            <Width>8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>49</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.6cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!modelo.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox70">
+            <Top>2.6cm</Top>
+            <Width>8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>48</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.6cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!equipo.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox72">
+            <Top>2.9cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>47</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>MODELO:</Value>
+          </Textbox>
+          <Textbox Name="textbox73">
+            <Top>2.9cm</Top>
+            <Width>4.8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>46</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>13.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!serial.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox74">
+            <Top>2.6cm</Top>
+            <Width>4.8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>45</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>13.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!marca.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox77">
+            <Top>3.2cm</Top>
+            <Width>8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>44</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.6cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!direccionUbicacion.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox78">
+            <Top>3.2cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>43</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>UBICACION:</Value>
+          </Textbox>
+          <Textbox Name="textbox47">
+            <Top>2.9cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>42</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>10.8cm</Left>
+            <Height>0.3cm</Height>
+            <Value>SERIAL:</Value>
+          </Textbox>
+          <Textbox Name="textbox38">
+            <Top>2.6cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>41</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>10.8cm</Left>
+            <Height>0.3cm</Height>
+            <Value>MARCA:</Value>
+          </Textbox>
+          <Line Name="line2">
+            <Top>2.5cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>40</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <Line Name="line1">
+            <Top>0.9cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>39</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox5">
+            <Top>0.1cm</Top>
+            <Width>1.6cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>38</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>13cm</Left>
+            <Height>0.3cm</Height>
+            <Value>CTTO No:</Value>
+          </Textbox>
+          <Textbox Name="textbox10">
+            <Top>0.1cm</Top>
+            <Width>1.2cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>37</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>F. OT:</Value>
+          </Textbox>
+          <Textbox Name="textbox11">
+            <Top>0.4cm</Top>
+            <Width>1.2cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>36</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>F. SOL:</Value>
+          </Textbox>
+          <Textbox Name="textbox12">
+            <Top>0.1cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>35</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>4.4cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!fechaOT.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox13">
+            <Top>0.4cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>34</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>4.4cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!fechaSOL.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox14">
+            <Top>0.1cm</Top>
+            <Width>2.2cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>33</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>S. EXTERNO:</Value>
+          </Textbox>
+          <Textbox Name="textbox15">
+            <Top>0.4cm</Top>
+            <Width>2.2cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>32</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>S. TALLER:</Value>
+          </Textbox>
+          <Textbox Name="textbox16">
+            <Visibility>
+              <Hidden>=IIF(First(Fields!id.Value, "origen1")&lt;&gt;-1,false,true)</Hidden>
+            </Visibility>
+            <Top>0.1cm</Top>
+            <Width>0.6cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>31</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=IIF(First(Fields!enTaller.Value, "origen1"),"","X")</Value>
+          </Textbox>
+          <Textbox Name="textbox17">
+            <Top>0.4cm</Top>
+            <Width>0.6cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>30</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=IIF(First(Fields!enTaller.Value, "origen1"),"X","")</Value>
+          </Textbox>
+          <Textbox Name="textbox3">
+            <Top>1cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>29</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>CLIENTE:</Value>
+          </Textbox>
+          <Textbox Name="textbox18">
+            <Top>1cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>28</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>9.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>SUCURSAL:</Value>
+          </Textbox>
+          <Textbox Name="textbox19">
+            <Top>1.8cm</Top>
+            <Width>2.4cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>27</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>10.8cm</Left>
+            <Height>0.3cm</Height>
+            <Value>SOLICITANTE:</Value>
+          </Textbox>
+          <Textbox Name="textbox20">
+            <Top>1cm</Top>
+            <Width>6.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>26</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!cliente.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox21">
+            <Top>1cm</Top>
+            <Width>6.1cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>25</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>11.8cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!sucursal.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox22">
+            <Top>1.8cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>24</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>13.4cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!solicitante.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox23">
+            <Top>1.8cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>23</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>TELEFONO:</Value>
+          </Textbox>
+          <Textbox Name="textbox24">
+            <Top>1.3cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>22</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>9.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>CIUDAD:</Value>
+          </Textbox>
+          <Textbox Name="textbox25">
+            <Top>0.4cm</Top>
+            <Width>1.6cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>21</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>13cm</Left>
+            <Height>0.3cm</Height>
+            <Value>SERVICIO:</Value>
+          </Textbox>
+          <Textbox Name="textbox26">
+            <Top>1.8cm</Top>
+            <Width>2.8cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>20</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!telefono.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox27">
+            <Top>1.3cm</Top>
+            <Width>6.1cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>19</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>11.8cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!ciudad.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox28">
+            <Top>0.4cm</Top>
+            <Width>3.2cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>18</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>14.7cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!servicio.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox29">
+            <Top>2.6cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>17</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>EQUIPO:</Value>
+          </Textbox>
+          <Textbox Name="textbox30">
+            <Top>2.1cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>16</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>CONTACTO:</Value>
+          </Textbox>
+          <Textbox Name="textbox31">
+            <Top>1.3cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>15</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Height>0.3cm</Height>
+            <Value>DIRECCION:</Value>
+          </Textbox>
+          <Textbox Name="textbox32">
+            <Top>2.1cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>14</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>5.6cm</Left>
+            <Height>0.3cm</Height>
+            <Value>CARGO:</Value>
+          </Textbox>
+          <Textbox Name="textbox34">
+            <Top>2.1cm</Top>
+            <Width>2.8cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>13</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!contacto.Value, "origen4")</Value>
+          </Textbox>
+          <Textbox Name="textbox35">
+            <Top>1.3cm</Top>
+            <Width>6.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>12</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>2.5cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!direccion.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox36">
+            <Top>2.1cm</Top>
+            <Width>3.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>11</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>7cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!cargo.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="txtOt">
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Top>0.2cm</Top>
+            <Width>1.9cm</Width>
+            <Style>
+              <BackgroundColor>DimGray</BackgroundColor>
+              <BorderColor>
+                <Bottom>Black</Bottom>
+              </BorderColor>
+              <BorderStyle>
+                <Bottom>Solid</Bottom>
+              </BorderStyle>
+              <BorderWidth>
+                <Bottom>0.5pt</Bottom>
+              </BorderWidth>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>10</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>12.4cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!prefijo.Value, "origen1") &amp; " - " &amp; First(Fields!numero.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox7">
+            <Top>0.1cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>9</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>9.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>SOL No:</Value>
+          </Textbox>
+          <Textbox Name="textbox64">
+            <Top>0.4cm</Top>
+            <Width>1.7cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>8</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>9.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>Prioridad:</Value>
+          </Textbox>
+          <Textbox Name="textbox67">
+            <Top>1.8cm</Top>
+            <Width>3.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>7</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>7cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!fax.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox68">
+            <Top>1.8cm</Top>
+            <Width>1.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>6</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>5.6cm</Left>
+            <Height>0.3cm</Height>
+            <Value>FAX:</Value>
+          </Textbox>
+          <Line Name="line15">
+            <Top>1.7cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>5</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox65">
+            <Top>2.1cm</Top>
+            <Width>4.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>4</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>13.4cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!telefonomovil.Value, "origen4")</Value>
+          </Textbox>
+          <Textbox Name="textbox66">
+            <Top>2.1cm</Top>
+            <Width>2.5cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>3</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>10.8cm</Left>
+            <Height>0.3cm</Height>
+            <Value>CEL CONTACTO:</Value>
+          </Textbox>
+          <Textbox Name="textbox33">
+            <Visibility>
+              <Hidden>=IIF(First(Fields!horometroActual.Value, "origen1")=0,true,false)</Hidden>
+            </Visibility>
+            <Top>3.2cm</Top>
+            <Width>2.3cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>10.8cm</Left>
+            <Height>0.3cm</Height>
+            <Value>HOROMETRO:</Value>
+          </Textbox>
+          <Textbox Name="textbox41">
+            <Visibility>
+              <Hidden>=IIF(First(Fields!horometroActual.Value, "origen1")=0,true,false)</Hidden>
+            </Visibility>
+            <Top>3.2cm</Top>
+            <Width>4.8cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>13.3cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!horometroActual.Value, "origen1")</Value>
+          </Textbox>
+          <Textbox Name="textbox76">
+            <Top>0.4cm</Top>
+            <Width>1.6cm</Width>
+            <Style>
+              <BorderColor>
+                <Bottom>Black</Bottom>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Left>11.1cm</Left>
+            <Height>0.3cm</Height>
+            <Value>=First(Fields!prioridadDocumento.Value, "origen1")</Value>
+          </Textbox>
+        </ReportItems>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>3.6cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle3">
+        <ZIndex>2</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("DD")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <Table Name="table8">
+            <ZIndex>2</ZIndex>
+            <DataSetName>origen3</DataSetName>
+            <Top>0.5cm</Top>
+            <TableGroups>
+              <TableGroup>
+                <Grouping Name="table8_Group1">
+                  <GroupExpressions>
+                    <GroupExpression>=Fields!id.Value</GroupExpression>
+                  </GroupExpressions>
+                  <Parent>=Fields!id_itemDocumento_superior.Value</Parent>
+                </Grouping>
+              </TableGroup>
+            </TableGroups>
+            <Details>
+              <TableRows>
+                <TableRow>
+                  <TableCells>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox85">
+                          <Style>
+                            <BackgroundColor>=IIF(Fields!id_catalogo.Value=0,"LightSteelBlue","White")</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <PaddingLeft>=CStr(2 + (Level()*10)) + "pt"</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>4</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>=code.getNumeroFila(Fields!id_catalogo.Value)</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox90">
+                          <Style>
+                            <BackgroundColor>=IIF(Fields!id_catalogo.Value=0,"LightSteelBlue","White")</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <PaddingLeft>=CStr(2 + (Level()*10)) + "pt"</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>3</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>=Fields!itemDocumento.Value</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox92">
+                          <Style>
+                            <BackgroundColor>=IIF(Fields!id_catalogo.Value=0,"LightSteelBlue","White")</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>2</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>=IIF(Fields!id_catalogo.Value=0,"",Fields!cantidadPlaneado.Value)</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox93">
+                          <Style>
+                            <BackgroundColor>=IIF(Fields!id_catalogo.Value=0,"LightSteelBlue","White")</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>1</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>=IIF(Fields!id_catalogo.Value=0,"",FormatNumber(Fields!cantidadEjecutado.Value,2))</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox94">
+                          <Style>
+                            <BackgroundColor>=IIF(Fields!id_catalogo.Value=0,"LightSteelBlue","White")</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <CanGrow>true</CanGrow>
+                          <Value>=IIF(Fields!id_catalogo.Value=0,"",IIF(Fields!cantidadEjecutado.Value&gt;0,"X",""))</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                  </TableCells>
+                  <Height>0.5cm</Height>
+                </TableRow>
+              </TableRows>
+            </Details>
+            <Style>
+              <FontSize>8pt</FontSize>
+            </Style>
+            <Header>
+              <TableRows>
+                <TableRow>
+                  <TableCells>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox118">
+                          <Style>
+                            <Color>White</Color>
+                            <BackgroundColor>MidnightBlue</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>700</FontWeight>
+                            <TextAlign>Center</TextAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>14</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value />
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox121">
+                          <Style>
+                            <Color>White</Color>
+                            <BackgroundColor>MidnightBlue</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>700</FontWeight>
+                            <TextAlign>Center</TextAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>13</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>Descripcion</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox123">
+                          <Style>
+                            <Color>White</Color>
+                            <BackgroundColor>MidnightBlue</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>700</FontWeight>
+                            <TextAlign>Center</TextAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>12</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>Cnt.</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox127">
+                          <Style>
+                            <Color>White</Color>
+                            <BackgroundColor>MidnightBlue</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>700</FontWeight>
+                            <TextAlign>Center</TextAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>11</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>Ejec</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox128">
+                          <Style>
+                            <Color>White</Color>
+                            <BackgroundColor>MidnightBlue</BackgroundColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>700</FontWeight>
+                            <TextAlign>Center</TextAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>10</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value />
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                  </TableCells>
+                  <Height>0.5cm</Height>
+                </TableRow>
+              </TableRows>
+            </Header>
+            <TableColumns>
+              <TableColumn>
+                <Width>0.7967cm</Width>
+              </TableColumn>
+              <TableColumn>
+                <Width>11.38053cm</Width>
+              </TableColumn>
+              <TableColumn>
+                <Width>1.63553cm</Width>
+              </TableColumn>
+              <TableColumn>
+                <Width>2.09133cm</Width>
+              </TableColumn>
+              <TableColumn>
+                <Width>2.3959cm</Width>
+              </TableColumn>
+            </TableColumns>
+            <Footer>
+              <TableRows>
+                <TableRow>
+                  <TableCells>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox129">
+                          <Style>
+                            <BorderColor>
+                              <Left>Black</Left>
+                              <Top>Black</Top>
+                              <Bottom>Black</Bottom>
+                            </BorderColor>
+                            <BorderStyle>
+                              <Left>Solid</Left>
+                              <Top>Solid</Top>
+                              <Bottom>Solid</Bottom>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                              <Left>0.3pt</Left>
+                              <Top>0.3pt</Top>
+                              <Bottom>0.3pt</Bottom>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>700</FontWeight>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>9</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value />
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox130">
+                          <Style>
+                            <BorderColor>
+                              <Top>Black</Top>
+                              <Bottom>Black</Bottom>
+                            </BorderColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                              <Top>Solid</Top>
+                              <Bottom>Solid</Bottom>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                              <Top>0.3pt</Top>
+                              <Bottom>0.3pt</Bottom>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <FontWeight>700</FontWeight>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>8</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>TOTAL</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox88">
+                          <rd:DefaultName>textbox88</rd:DefaultName>
+                          <Style>
+                            <BorderColor>
+                              <Top>Black</Top>
+                              <Bottom>Black</Bottom>
+                            </BorderColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                              <Top>Solid</Top>
+                              <Bottom>Solid</Bottom>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                              <Top>0.3pt</Top>
+                              <Bottom>0.3pt</Bottom>
+                            </BorderWidth>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>7</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value />
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox95">
+                          <Style>
+                            <BorderColor>
+                              <Top>Black</Top>
+                              <Bottom>Black</Bottom>
+                            </BorderColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                              <Top>Solid</Top>
+                              <Bottom>Solid</Bottom>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                              <Top>0.3pt</Top>
+                              <Bottom>0.3pt</Bottom>
+                            </BorderWidth>
+                            <FontSize>8pt</FontSize>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>6</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value>=FormatNumber(Sum(Fields!cantidadEjecutado.Value),2)</Value>
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                    <TableCell>
+                      <ReportItems>
+                        <Textbox Name="textbox96">
+                          <Style>
+                            <BorderColor>
+                              <Right>Black</Right>
+                              <Top>Black</Top>
+                              <Bottom>Black</Bottom>
+                            </BorderColor>
+                            <BorderStyle>
+                              <Default>Solid</Default>
+                              <Right>Solid</Right>
+                              <Top>Solid</Top>
+                              <Bottom>Solid</Bottom>
+                            </BorderStyle>
+                            <BorderWidth>
+                              <Default>0.3pt</Default>
+                              <Right>0.3pt</Right>
+                              <Top>0.3pt</Top>
+                              <Bottom>0.3pt</Bottom>
+                            </BorderWidth>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                          <ZIndex>5</ZIndex>
+                          <CanGrow>true</CanGrow>
+                          <Value />
+                        </Textbox>
+                      </ReportItems>
+                    </TableCell>
+                  </TableCells>
+                  <Height>0.5cm</Height>
+                </TableRow>
+              </TableRows>
+            </Footer>
+          </Table>
+          <Line Name="line6">
+            <Top>0.5cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox84">
+            <Width>5.2cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Left>6.7cm</Left>
+            <Height>0.5cm</Height>
+            <Value>=UCase(code.opciones("DD"))</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>13cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>2cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle10">
+        <ZIndex>1</ZIndex>
+        <Visibility>
+          <Hidden>=IIF(code.opciones("CO")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <Line Name="line8">
+            <Top>0.5cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox58">
+            <Width>5.2cm</Width>
+            <Style>
+              <BorderColor>
+                <Default>White</Default>
+              </BorderColor>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>6.7cm</Left>
+            <Height>0.5cm</Height>
+            <Value>=UCase(code.opciones("CO"))</Value>
+          </Textbox>
+          <Textbox Name="textbox61">
+            <Visibility>
+              <Hidden>=IIF(First(Fields!id.Value, "origen1")&lt;&gt;-1,false,true)</Hidden>
+            </Visibility>
+            <Top>0.6cm</Top>
+            <Width>18.2cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <TextAlign>Left</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Height>0.5cm</Height>
+            <Value>=(First(Fields!compromisos.Value, "origen1")).replace(chr(10),vbCRLF)</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>15cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>1.6cm</Height>
+      </Rectangle>
+      <Rectangle Name="rectangle11">
+        <Visibility>
+          <Hidden>=IIF(code.opciones("TT")="-1",true,false)</Hidden>
+        </Visibility>
+        <ReportItems>
+          <Textbox Name="textbox86">
+            <Width>6.9cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <FontWeight>700</FontWeight>
+              <TextAlign>Center</TextAlign>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <ZIndex>2</ZIndex>
+            <CanGrow>true</CanGrow>
+            <Left>5.9cm</Left>
+            <Height>0.6cm</Height>
+            <Value>=UCase(code.opciones("TT"))</Value>
+          </Textbox>
+          <Line Name="line9">
+            <Top>0.6cm</Top>
+            <Style>
+              <BorderStyle>
+                <Default>Solid</Default>
+              </BorderStyle>
+              <BorderWidth>
+                <Default>0.5pt</Default>
+              </BorderWidth>
+            </Style>
+            <ZIndex>1</ZIndex>
+            <Height>0cm</Height>
+          </Line>
+          <Textbox Name="textbox87">
+            <Visibility>
+              <Hidden>=IIF(First(Fields!id.Value, "origen1")&lt;&gt;-1,false,true)</Hidden>
+            </Visibility>
+            <Top>0.6cm</Top>
+            <Width>18.2cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Height>0.6cm</Height>
+            <Value>=(First(Fields!trabajos.Value, "origen1")).replace(chr(10),vbCRLF)</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>9.3cm</Top>
+        <Width>18.3cm</Width>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <Height>1.4cm</Height>
+      </Rectangle>
+    </ReportItems>
+    <Height>21.2cm</Height>
+  </Body>
+  <Language>es-CO</Language>
+  <PageFooter>
+    <PrintOnFirstPage>true</PrintOnFirstPage>
+    <ReportItems>
+      <Line Name="lineaPiePagina1">
+        <Width>18.3cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+          <BorderWidth>
+            <Default>0.5pt</Default>
+          </BorderWidth>
+        </Style>
+        <ZIndex>6</ZIndex>
+        <Height>0cm</Height>
+      </Line>
+      <Textbox Name="CambioPiePagina">
+        <Top>0.1cm</Top>
+        <Width>13.65cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>5</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>2.325cm</Left>
+        <Height>0.4cm</Height>
+        <Value>IDAE Soluciones SAS - Cra 13 # 32 - 51 T. 3 Of: A-11   Teléfono: (57 1) 3381691 - www.idaesoluciones.com</Value>
+      </Textbox>
+      <Textbox Name="textbox34PIE">
+        <Top>0.5cm</Top>
+        <Width>1.5cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>4</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>3cm</Left>
+        <Value>=Globals!PageNumber &amp; " de " &amp; Globals!TotalPages</Value>
+      </Textbox>
+      <Textbox Name="textbox33PIE">
+        <Top>0.5cm</Top>
+        <Width>6.1cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <TextAlign>Right</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>3</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>10.5cm</Left>
+        <Height>0.4cm</Height>
+        <Value>Impreso por sammweb - www.softwaresamm.com</Value>
+      </Textbox>
+      <Textbox Name="textbox10PIE">
+        <Top>0.5cm</Top>
+        <Width>0.95cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Right</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>2</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.7875in</Left>
+        <Value>Página:</Value>
+      </Textbox>
+      <Textbox Name="textbox11PIE">
+        <Top>0.5cm</Top>
+        <Width>1.85cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Right</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>1</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>4.7cm</Left>
+        <Value>Fecha Impresión</Value>
+      </Textbox>
+      <Textbox Name="textbox12PIE">
+        <Top>0.5cm</Top>
+        <Width>3.7cm</Width>
+        <Style>
+          <FontSize>6pt</FontSize>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <CanGrow>true</CanGrow>
+        <Left>6.6cm</Left>
+        <Value>=Globals!ExecutionTime</Value>
+      </Textbox>
+    </ReportItems>
+    <Height>0.93492cm</Height>
+    <PrintOnLastPage>true</PrintOnLastPage>
+  </PageFooter>
+  <TopMargin>0.5cm</TopMargin>
+  <PageHeight>28cm</PageHeight>
+</Report>
